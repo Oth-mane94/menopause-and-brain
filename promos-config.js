@@ -1,10 +1,11 @@
 /**
  * MenopauseAndBrain.com — Store & Promo Configuration
- * Edit this file to update offers, prices, bundles, or checkout links.
+ * Connected to Shopify store: b1ippz-8h.myshopify.com
  */
 window.STORE_CONFIG = {
   brandName: "Menopause & Brain",
   domain: "MenopauseAndBrain.com",
+  shopifyDomain: "b1ippz-8h.myshopify.com",
   supportEmail: "support@menopauseandbrain.com",
 
   announcement: {
@@ -16,73 +17,78 @@ window.STORE_CONFIG = {
 
   bundleDeal: {
     id: "five-ebook-bundle",
-    badge: "Best Value · 70% Off",
+    badge: "Best Value · 71% Off",
     title: "The Complete 5-eBook Brain Clarity Bundle",
-    subtitle: "Everything you need to clear brain fog, restore deep sleep, and feel sharp again.",
+    subtitle: "All 5 guides in one instant digital bundle—automatically discounted to $29 at checkout.",
     price: 29,
-    originalPrice: 95,
+    originalPrice: 99.92,
+    discountCode: "BUNDLE29",
     ctaLabel: "Get All 5 eBooks for $29",
-    // Replace with your Shopify / Gumroad / Payhip / Stripe checkout URL:
-    checkoutUrl: "#checkout-bundle-29"
+    checkoutUrl: "https://b1ippz-8h.myshopify.com/cart/41258925719681:1,41258933813377:1,41259408752769:1,41259460329601:1,41259481825409:1?discount=BUNDLE29"
   },
 
   bogoDeal: {
     id: "bogo-offer",
     badge: "Buy 1, Get 1 Free",
     title: "Mix & Match Any 2 eBooks",
-    subtitle: "Choose your primary guide and pick a second eBook completely free at checkout.",
-    price: 19,
-    originalPrice: 38,
-    ctaLabel: "Claim Buy 1 Get 1 Free — $19",
-    // Replace with your BOGO checkout URL:
-    checkoutUrl: "#checkout-bogo-19"
+    subtitle: "Choose your primary guide and pick a second eBook completely free—discount applied automatically.",
+    price: 19.99,
+    originalPrice: 39.97,
+    discountCode: "BOGO",
+    ctaLabel: "Claim Buy 1 Get 1 Free",
+    checkoutUrl: "https://b1ippz-8h.myshopify.com/cart/41258925719681:1,41258933813377:1?discount=BOGO"
   },
 
   ebooks: [
     {
-      id: "clearing-the-fog",
+      id: "dare-i-say-it",
+      variantId: "41258925719681",
       number: "01",
-      title: "Clearing the Fog",
-      tagline: "A 21-day practical plan to restore focus, word recall, and daily mental clarity.",
-      pages: "68 pages · PDF & EPUB",
-      price: 19,
-      checkoutUrl: "#checkout-01"
+      title: "Dare I Say It: Everything I Wish I’d Known About Menopause",
+      tagline: "By Naomi Watts — candid stories, practical wisdom, and real-life guidance through menopause.",
+      pages: "Digital eBook · Instant Download",
+      price: 19.98,
+      checkoutUrl: "https://b1ippz-8h.myshopify.com/cart/41258925719681:1"
     },
     {
-      id: "estrogen-brain",
+      id: "next-level",
+      variantId: "41258933813377",
       number: "02",
-      title: "The Estrogen–Brain Connection",
-      tagline: "Understand what is happening in your brain during perimenopause and menopause—in plain language.",
-      pages: "54 pages · PDF & EPUB",
-      price: 19,
-      checkoutUrl: "#checkout-02"
+      title: "Next Level: Feeling Great & Crushing Goals Through Menopause",
+      tagline: "By Stacy T. Sims, PhD & Selene Yeager — science-backed strategies for energy, strength, and focus.",
+      pages: "Digital eBook · Instant Download",
+      price: 19.98,
+      checkoutUrl: "https://b1ippz-8h.myshopify.com/cart/41258933813377:1"
     },
     {
-      id: "deep-rest-reset",
+      id: "the-hormone-loop",
+      variantId: "41259408752769",
       number: "03",
-      title: "Deep Rest & Cortisol Reset",
-      tagline: "Calm 3 a.m. wake-ups, night sweats, and racing thoughts with gentle evening routines.",
-      pages: "62 pages · PDF & EPUB",
-      price: 19,
-      checkoutUrl: "#checkout-03"
+      title: "The Hormone Loop: Understanding Your Body from Puberty to Menopause",
+      tagline: "Clear, accessible guidance on how hormonal shifts shape mood, sleep, and daily clarity.",
+      pages: "Digital eBook · Instant Download",
+      price: 19.98,
+      checkoutUrl: "https://b1ippz-8h.myshopify.com/cart/41259408752769:1"
     },
     {
-      id: "nutrition-sharp-focus",
+      id: "the-menopause-brain",
+      variantId: "41259460329601",
       number: "04",
-      title: "Nutrition for Sharp Focus",
-      tagline: "Brain-fueling meals, protein timing, and key nutrients that support midlife cognition.",
-      pages: "72 pages · PDF & EPUB",
-      price: 19,
-      checkoutUrl: "#checkout-04"
+      title: "The Menopause Brain: The New Science to Optimise Brain Health",
+      tagline: "Understand brain fog, memory shifts, and how to protect cognitive sharpness for later years.",
+      pages: "Digital eBook · Instant Download",
+      price: 19.99,
+      checkoutUrl: "https://b1ippz-8h.myshopify.com/cart/41259460329601:1"
     },
     {
-      id: "calm-nervous-system",
+      id: "the-menopause-gut",
+      variantId: "41259481825409",
       number: "05",
-      title: "Calm Nervous System Daily",
-      tagline: "5-minute breathwork, boundary scripts, and stress resets for steadier mood and energy.",
-      pages: "50 pages · PDF & EPUB",
-      price: 19,
-      checkoutUrl: "#checkout-05"
+      title: "The Menopause Gut: Balance Your Microbiome to Reclaim Your Health",
+      tagline: "Support the gut-brain connection, digestion, and steady energy in midlife and beyond.",
+      pages: "Digital eBook · Instant Download",
+      price: 19.99,
+      checkoutUrl: "https://b1ippz-8h.myshopify.com/cart/41259481825409:1"
     }
   ]
 };

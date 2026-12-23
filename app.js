@@ -54,19 +54,28 @@
     if (idx === 1) select2.value = book.id;
   });
 
+  const bogoCta = document.getElementById("bogo-cta");
+
   function updateBogoSummary() {
     const b1 = cfg.ebooks.find((b) => b.id === select1.value);
     const b2 = cfg.ebooks.find((b) => b.id === select2.value);
-    summary.textContent = `Your BOGO Pair: "${b1.title}" + FREE "${b2.title}" — Total: $${bogo.price}`;
+    const paidPrice = Math.max(b1.price, b2.price).toFixed(2);
+    summary.textContent = `Your BOGO Pair: "${b1.title}" + FREE "${b2.title}" — Total: $${paidPrice}`;
+
+    if (cfg.shopifyDomain && b1.variantId && b2.variantId) {
+      const cartItems = b1.variantId === b2.variantId
+        ? `${b1.variantId}:2`
+        : `${b1.variantId}:1,${b2.variantId}:1`;
+      const code = cfg.bogoDeal.discountCode || "BOGO";
+      bogoCta.href = `https://${cfg.shopifyDomain}/cart/${cartItems}?discount=${encodeURIComponent(code)}`;
+    }
   }
 
   select1.addEventListener("change", updateBogoSummary);
   select2.addEventListener("change", updateBogoSummary);
   updateBogoSummary();
 
-  const bogoCta = document.getElementById("bogo-cta");
   bogoCta.textContent = bogo.ctaLabel;
-  bogoCta.href = bogo.checkoutUrl;
   attachCheckoutHandler(bogoCta, () => summary.textContent);
 
   // 4. Individual eBooks Grid
