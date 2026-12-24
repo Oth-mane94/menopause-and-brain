@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menopause &amp; Brain — Clear Brain Fog &amp; Reclaim Mental Clarity</title>
   <meta name="description" content="Evidence-based digital guides for menopause brain fog, memory, sleep, and focus. Shop our Buy One Get One Free offer or get all 5 eBooks for just $29." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232C4A3E'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FAF8F5' font-family='Georgia,serif' font-size='14' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232C4A3E'/%3E%3Cpath d='M16 7c-4.5 2.4-7 6.4-7 10.6 0 3.2 2.4 5.4 5.4 5.4 1.1 0 1.6-.4 1.6-.4s.5.4 1.6.4c3 0 5.4-2.2 5.4-5.4C23 13.4 20.5 9.4 16 7z' fill='none' stroke='%23FAF8F5' stroke-width='1.8'/%3E%3Cpath d='M16 9v14' stroke='%23FAF8F5' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,8 +23,14 @@
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand-logo" aria-label="Menopause and Brain home">
-        <span class="brand-mark" aria-hidden="true">M&amp;B</span>
+      <a href="index.html" class="brand-logo" aria-label="Menopause and Brain home">
+        <svg class="brand-svg" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect width="38" height="38" rx="10" fill="#2C4A3E" />
+          <path d="M19 8.5C13.8 11.2 11 15.6 11 20.2C11 23.8 13.7 26.5 17.2 26.5C18.2 26.5 19 26 19 26C19 26 19.8 26.5 20.8 26.5C24.3 26.5 27 23.8 27 20.2C27 15.6 24.2 11.2 19 8.5Z" stroke="#FAF8F5" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M19 10.5V26" stroke="#FAF8F5" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M19 16.5C17 15.2 15.2 15.3 14.2 16.3M19 20.5C21 19.2 22.8 19.3 23.8 20.3" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="28.5" cy="9.5" r="3" fill="#B85D43" />
+        </svg>
         <span class="brand-name">Menopause &amp; Brain</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
@@ -52,8 +58,8 @@
             <a href="#bogo-card" class="btn btn-secondary">Or Try Buy 1 Get 1 Free</a>
           </div>
           <ul class="hero-trust" aria-label="Store highlights">
-            <li>Instant PDF &amp; EPUB download</li>
-            <li>Read on any phone, tablet, or Kindle</li>
+            <li>Choose PDF or EPUB format</li>
+            <li>Read on phone, tablet, or Kindle</li>
             <li>30-day clarity guarantee</li>
           </ul>
         </div>
@@ -71,7 +77,13 @@
         <div class="section-header">
           <p class="eyebrow">Special Store Offers</p>
           <h2>Choose Your Clarity Bundle</h2>
-          <p class="section-subtitle">Save with our limited-time bundles—instant access right after checkout.</p>
+          <p class="section-subtitle">Select your preferred digital format below, then go straight to secure Shopify checkout.</p>
+        </div>
+
+        <!-- Global Format Selector -->
+        <div class="format-bar" role="group" aria-label="Digital eBook Format">
+          <span class="format-label">Choose your digital format:</span>
+          <div id="format-pills" class="format-pills"></div>
         </div>
 
         <div class="offers-grid">
@@ -83,10 +95,13 @@
               <p id="bundle-subtitle" class="offer-desc"></p>
             </div>
 
+            <!-- 5 Cover Thumbnails Row -->
+            <div id="bundle-covers" class="bundle-covers" aria-label="Included eBook covers"></div>
+
             <div class="offer-price-row">
               <span id="bundle-price" class="price-current"></span>
               <span id="bundle-original" class="price-original"></span>
-              <span class="price-note">One-time payment · Instant download</span>
+              <span class="price-note">One-time payment · Instant digital download</span>
             </div>
 
             <ul id="bundle-checklist" class="offer-list"></ul>
@@ -106,6 +121,25 @@
               <span id="bogo-price" class="price-current"></span>
               <span id="bogo-original" class="price-original"></span>
               <span class="price-note">2 eBooks for the price of 1</span>
+            </div>
+
+            <!-- Visual Side-by-Side Pair Preview -->
+            <div class="bogo-pair-preview" aria-live="polite">
+              <div class="bogo-preview-item">
+                <img id="bogo-img-1" src="" alt="" />
+                <div class="bogo-preview-meta">
+                  <span class="bogo-tag">1st eBook</span>
+                  <strong id="bogo-name-1"></strong>
+                </div>
+              </div>
+              <span class="bogo-plus" aria-hidden="true">+</span>
+              <div class="bogo-preview-item bogo-preview-free">
+                <img id="bogo-img-2" src="" alt="" />
+                <div class="bogo-preview-meta">
+                  <span class="bogo-tag bogo-tag-free">FREE eBook</span>
+                  <strong id="bogo-name-2"></strong>
+                </div>
+              </div>
             </div>
 
             <div class="bogo-selector">
@@ -132,7 +166,7 @@
         <div class="section-header">
           <p class="eyebrow">Inside the Library</p>
           <h2>The 5-Part Menopause &amp; Brain Series</h2>
-          <p class="section-subtitle">Each guide is concise, actionable, and written for busy days when your focus feels stretched.</p>
+          <p class="section-subtitle">Each guide is concise, actionable, and available in PDF or EPUB.</p>
         </div>
         <div id="ebooks-grid" class="ebooks-grid"></div>
       </div>
@@ -158,8 +192,8 @@
           </div>
           <div class="pillar">
             <span class="pillar-num">03</span>
-            <h3>Instant Access Anywhere</h3>
-            <p>Download immediately in PDF and EPUB formats for your phone, tablet, laptop, or e-reader.</p>
+            <h3>PDF &amp; EPUB Ready</h3>
+            <p>Download immediately in your chosen format—PDF for printing and tablets, or EPUB for Kindle and Apple Books.</p>
           </div>
         </div>
       </div>
@@ -175,15 +209,15 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>How do I receive my eBooks after ordering?</summary>
-            <p>Immediately after checkout, you will receive a download link on the confirmation page and in your email inbox with both PDF and EPUB files.</p>
+            <p>Immediately after checkout, you will receive a download link on the confirmation page and in your email inbox with your selected PDF or EPUB files.</p>
           </details>
           <details class="faq-item">
             <summary>How does the Buy One Get One Free offer work?</summary>
-            <p>Select your two favorite guides in the Buy 1 Get 1 Free box above and click the button to go straight to checkout with both eBooks included for the price of one ($19).</p>
+            <p>Select your two favorite guides in the Buy 1 Get 1 Free box above and click the checkout button. Both eBooks are added to your Shopify cart with the second one discounted 100% automatically.</p>
           </details>
           <details class="faq-item">
             <summary>What is included in the $29 5-eBook Bundle?</summary>
-            <p>You get all five complete guides in the Menopause &amp; Brain series—over 300 pages of practical strategies—for $29 total instead of $95.</p>
+            <p>You get all five complete guides in the Menopause &amp; Brain series for $29 total instead of $99.92.</p>
           </details>
           <details class="faq-item">
             <summary>What if I am not satisfied with the guides?</summary>
@@ -194,27 +228,42 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer with Legal & Info Pages -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
         <p class="footer-brand">Menopause &amp; Brain</p>
         <p class="footer-domain">MenopauseAndBrain.com</p>
+        <p class="footer-disclaimer">
+          Educational wellness content only; not a substitute for personalized medical advice.
+        </p>
       </div>
-      <p class="footer-disclaimer">
-        Educational wellness content only; not a substitute for personalized medical advice.
-      </p>
+      <nav class="footer-links" aria-label="Store information">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="index.html#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="refund-policy.html">Refund Policy</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
       <p class="footer-copy">&copy; <span id="footer-year"></span> MenopauseAndBrain.com. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Checkout Preview Modal (for local demo before linking your store URLs) -->
+  <!-- Checkout Preview Modal (fallback if placeholder links are used) -->
   <div id="demo-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-backdrop" id="modal-close-backdrop"></div>
     <div class="modal-card">
-      <h3 id="modal-title">Ready to Connect Your Store Checkout</h3>
+      <h3 id="modal-title">Checkout Summary</h3>
       <p id="modal-body"></p>
-      <p class="modal-hint">Update the <code>checkoutUrl</code> links inside <code>promos-config.js</code> with your Shopify, Gumroad, Payhip, or Stripe Payment Links.</p>
       <button id="modal-close-btn" class="btn btn-primary" type="button">Got It</button>
     </div>
   </div>
